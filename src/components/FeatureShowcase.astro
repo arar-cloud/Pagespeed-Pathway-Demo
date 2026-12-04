@@ -1,0 +1,59 @@
+<section id="telemetry" class="section">
+  <div class="container">
+    <h2>Real-Time Edge Diagnostics</h2>
+    <p class="section-intro">
+      Every deployment records deterministic lab telemetry across image delivery, stylesheet ordering, and layout stability.
+    </p>
+    <div class="cards-grid">
+      <article class="card">
+        <h3>First Contentful Paint</h3>
+        <p>Keep critical above-the-fold styles lightweight and non-blocking for immediate visual feedback.</p>
+      </article>
+      <article class="card">
+        <h3>Largest Contentful Paint</h3>
+        <p>Prioritize hero image discovery with modern compressed formats and explicit priority hints.</p>
+      </article>
+      <article class="card">
+        <h3>Cumulative Layout Shift</h3>
+        <p>Reserve intrinsic geometry with explicit image dimensions to eliminate visual jumps during hydration.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="workflow" class="section alt-surface">
+  <div class="container showcase-grid">
+    <div>
+      <h2>Automated Asset & Release Tracing</h2>
+      <p>
+        Source maps and DOM traces link every regressed asset directly back to the responsible layout template,
+        component island, or bundler config.
+      </p>
+      <ul class="bullet-list">
+        <li>Source-level stylesheet and font display diagnostics</li>
+        <li>Static Cloudflare Pages dist/ parity benchmarking</li>
+        <li>Non-destructive optimization verified across repeated runs</li>
+      </ul>
+    </div>
+    <div class="showcase-media">
+      <!-- Deliberate unsized offscreen/secondary PNG missing explicit width/height/loading -->
+      <img
+        class="showcase-image"
+        src="/images/feature-workflow.png"
+        alt="Diagram illustrating source trace mapping from Lighthouse audits to source templates"
+      />
+    </div>
+  </div>
+</section>
+
+<section id="calculator" class="section">
+  <div class="container estimator-card">
+    <h2>Edge Latency Budget Estimator</h2>
+    <p>Explore estimated Time to Interactive improvements across global traffic volumes.</p>
+    <div id="roi-estimator-root" class="estimator-box">
+      <label for="traffic-range">Monthly Page Views: <strong id="traffic-value">250,000</strong></label>
+      <input id="traffic-range" type="range" min="50000" max="2000000" step="50000" value="250000" />
+      <p class="estimate-result" id="estimate-output">Estimated bandwidth saved: calculating...</p>
+    </div>
+  </div>
+</section>

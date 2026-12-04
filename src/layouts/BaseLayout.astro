@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Edge observability and release telemetry built for distributed Cloudflare Workers and static web apps.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <!-- Deliberate render-blocking Google Fonts link without preconnect or display=swap -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600"
+    />
+    <!-- Deliberate render-blocking synchronous script without defer -->
+    <script is:inline src="/scripts/telemetry-widget.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          VertexCloud
+        </a>
+        <nav aria-label="Primary navigation" class="nav-links">
+          <a href="#telemetry">Telemetry</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#calculator">Estimator</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>VertexCloud Edge Platform · Built as a Cloudflare Pages PageSpeed Pathway demo</p>
+      </div>
+    </footer>
+  </body>
+</html>
