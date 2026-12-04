@@ -9,7 +9,7 @@ Cloudflare Pages static Astro showcase built to demonstrate Swayashin's `pagespe
 - **Unsized secondary images** (`FeatureShowcase.astro` renders `/images/feature-workflow.png` without explicit geometry)
 - **Render-blocking / unminified client script** (`public/scripts/telemetry-widget.js` loaded without `defer`)
 
-## Local Build & Cloudflare Pages Deploy (Separate Demo Account)
+## Local Build & Cloudflare Deploy (Separate Demo Account)
 
 ```bash
 npm install
@@ -17,8 +17,8 @@ npm run build
 npm test
 ```
 
-Connect this repository to your dedicated demo Cloudflare Pages account (`Build command: npm run build`, `Build output directory: dist`), or deploy from an authenticated demo session:
+Configured in `wrangler.toml` with `[build] command = "npm run build"` and `[assets] directory = "./dist"` so both **Cloudflare Workers Builds (`npx wrangler deploy`)** and **Cloudflare Pages** deploy `./dist` automatically:
 
 ```bash
-npx wrangler pages deploy dist --project-name pagespeed-pathway-demo
+npx wrangler deploy
 ```
