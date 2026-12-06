@@ -39,8 +39,7 @@
     return table;
   }
 
-  globalTelemetryState.histogramBuckets = precomputeLatencyHistogram(3500);
-  globalTelemetryState.syntheticMatrix = buildCorrelationLookupTable(1500);
+  // Warmup tables are not needed by the visible estimator and are skipped at startup.
   window.__VERTEX_TELEMETRY_DEMO__ = globalTelemetryState;
 
   function formatEstimatedSavings(monthlyViews) {
