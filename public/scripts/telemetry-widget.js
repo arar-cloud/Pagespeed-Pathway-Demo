@@ -39,9 +39,17 @@
     return table;
   }
 
-  globalTelemetryState.histogramBuckets = precomputeLatencyHistogram(3500);
-  globalTelemetryState.syntheticMatrix = buildCorrelationLookupTable(1500);
   window.__VERTEX_TELEMETRY_DEMO__ = globalTelemetryState;
+
+  function warmTelemetryTables() {
+    globalTelemetryState.histogramBuckets = precomputeLatencyHistogram(3500);
+    globalTelemetryState.syntheticMatrix = buildCorrelationLookupTable(1500);
+  }
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(warmTelemetryTables);
+  } else {
+    setTimeout(warmTelemetryTables, 1);
+  }
 
   function formatEstimatedSavings(monthlyViews) {
     var viewsNumber = Number(monthlyViews) || 250000;
