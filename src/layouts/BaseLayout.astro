@@ -31,8 +31,8 @@ const {
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
       />
     </noscript>
-    <!-- Deliberate render-blocking synchronous script without defer -->
-    <script is:inline src="/scripts/telemetry-widget.js"></script>
+    <!-- Telemetry helper loaded deferred to avoid blocking first render -->
+    <script is:inline src="/scripts/telemetry-widget.js" defer></script>
   </head>
   <body>
     <header class="site-header">
