@@ -18,13 +18,15 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <!-- Deliberate render-blocking Google Fonts link without preconnect or display=swap -->
+    <!-- Google Fonts stylesheet loaded without blocking first render -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600"
+      media="print"
+      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
     />
-    <!-- Deliberate render-blocking synchronous script without defer -->
-    <script is:inline src="/scripts/telemetry-widget.js"></script>
+    <!-- Deferred telemetry helper so it does not block first render -->
+    <script is:inline defer src="/scripts/telemetry-widget.js"></script>
   </head>
   <body>
     <header class="site-header">
